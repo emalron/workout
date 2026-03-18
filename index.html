@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interval Timer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <p class="eyebrow">Simple Interval</p>
+      <h1 class="phase" id="phaseLabel">준비</h1>
+      <div class="timer" id="timeDisplay">60</div>
+      <p class="meta" id="cycleInfo">운동 1분 / 휴식 1분 / 5세트</p>
+
+      <div class="controls">
+        <label class="field">
+          <span>세트 수</span>
+          <input id="setCount" type="number" min="1" max="100" step="1" value="5">
+        </label>
+
+        <label class="field">
+          <span>운동(초)</span>
+          <input id="workSeconds" type="number" min="10" max="600" step="5" value="60">
+        </label>
+
+        <label class="field">
+          <span>휴식(초)</span>
+          <input id="restSeconds" type="number" min="10" max="600" step="5" value="60">
+        </label>
+      </div>
+
+      <div class="summary" id="summaryText">총 10분</div>
+
+      <div class="actions">
+        <button id="startButton" class="primary">시작</button>
+        <button id="pauseButton">일시정지</button>
+        <button id="resetButton">리셋</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

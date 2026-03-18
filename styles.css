@@ -1,0 +1,222 @@
+:root {
+  --bg-top: #f4efe4;
+  --bg-bottom: #d9e6f2;
+  --glow-a: rgba(255, 255, 255, 0.8);
+  --glow-b: rgba(203, 92, 56, 0.14);
+  --panel: rgba(255, 252, 246, 0.78);
+  --border: rgba(40, 55, 70, 0.12);
+  --text: #18212b;
+  --muted: #5d6875;
+  --accent: #cb5c38;
+  --accent-dark: #a3482b;
+  --shadow: 0 24px 60px rgba(42, 57, 72, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, var(--glow-a), transparent 34%),
+    radial-gradient(circle at bottom right, var(--glow-b), transparent 28%),
+    linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+  transition:
+    background 400ms ease,
+    color 300ms ease;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(560px, 100%);
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  text-align: center;
+  transition:
+    background-color 320ms ease,
+    border-color 320ms ease,
+    box-shadow 320ms ease,
+    transform 320ms ease;
+}
+
+.eyebrow,
+.meta,
+.summary,
+.field span {
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.phase {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+}
+
+.timer {
+  margin: 18px 0 8px;
+  font-size: clamp(5rem, 18vw, 10rem);
+  line-height: 0.92;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.meta {
+  margin: 0 0 26px;
+  font-size: 0.98rem;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+
+.field span {
+  font-size: 0.9rem;
+}
+
+.field input,
+.field select,
+button {
+  font: inherit;
+  border-radius: 16px;
+  border: 1px solid rgba(24, 33, 43, 0.12);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 14px 16px;
+  color: var(--text);
+}
+
+.summary {
+  margin: 18px 0 0;
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+button {
+  min-width: 128px;
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button.primary {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+}
+
+button.primary:hover {
+  background: var(--accent-dark);
+}
+
+body[data-phase="work"] .phase,
+body[data-phase="work"] .timer {
+  color: #b14d30;
+}
+
+body[data-phase="work"] {
+  --bg-top: #2f110d;
+  --bg-bottom: #d95d39;
+  --glow-a: rgba(255, 196, 153, 0.28);
+  --glow-b: rgba(255, 241, 214, 0.18);
+  --panel: rgba(39, 15, 11, 0.42);
+  --border: rgba(255, 228, 204, 0.16);
+  --text: #fff3ea;
+  --muted: #ffd7c4;
+  --shadow: 0 28px 70px rgba(18, 4, 2, 0.34);
+}
+
+body[data-phase="work"] .panel {
+  transform: scale(1.01);
+}
+
+body[data-phase="rest"] .phase,
+body[data-phase="rest"] .timer {
+  color: #2b6688;
+}
+
+body[data-phase="rest"] {
+  --bg-top: #0d2231;
+  --bg-bottom: #79b9d8;
+  --glow-a: rgba(196, 239, 255, 0.22);
+  --glow-b: rgba(255, 255, 255, 0.14);
+  --panel: rgba(11, 32, 46, 0.42);
+  --border: rgba(219, 243, 255, 0.16);
+  --text: #eff9ff;
+  --muted: #c7e8f6;
+  --shadow: 0 28px 70px rgba(3, 17, 26, 0.32);
+}
+
+body[data-phase="rest"] .panel {
+  transform: scale(0.995);
+}
+
+body[data-phase="done"] {
+  --bg-top: #162422;
+  --bg-bottom: #7fb08f;
+  --glow-a: rgba(228, 255, 240, 0.18);
+  --glow-b: rgba(255, 255, 255, 0.12);
+  --panel: rgba(18, 39, 33, 0.46);
+  --border: rgba(221, 245, 231, 0.18);
+  --text: #eefcf3;
+  --muted: #d0ebda;
+  --shadow: 0 28px 70px rgba(6, 20, 14, 0.28);
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    flex: 1 1 100%;
+  }
+}
